@@ -1,0 +1,51 @@
+# Project Title
+This is 23569S's codebase for the Vex V5 bot. C++, specifically EZ + PROS is utilized due to its simplicity and ability tune PID automatically and offer precise controls.
+
+## Hardware Port Map
+
+### Smart Ports
+
+| Port | Subsystem | Device / Type | Cartridge / Notes |
+| :--- | :--- | :--- | :--- |
+| **1** | Drivetrain | Left Front Motor | Blue (600 RPM) |
+| **2** | Drivetrain | Left Back Motor | Blue (600 RPM) |
+| **4** | Drivetrain | Right Front Motor | Blue (600 RPM), Reversed |
+| **5** | Drivetrain | Right Back Motor | Blue (600 RPM), Reversed |
+| **9** | Lift | Left Motor | N/A|
+| **10** | Lift | Right Motor| N/A, Reversed |
+
+
+### 3-Wire Ports
+
+| Port | Device | Subsystem |
+| :--- | :--- | :--- |
+| **A** | Pneumatic Claw Extension | Claw |
+| **B** | Pneumatic Claw Angle | Claw |
+
+## Driver Controls
+* **Left Stick (Y):** Forward / Backward drive (Split Arcade)
+* **Right Stick (X):** Left / Right turn (Split Arcade)
+* **R1:** Lift Up
+* **R2:** Lift Down
+* **Button A:** Claw Extension
+* **Button B:** Claw Angle
+
+## Project Structure & Dependencies
+* **Framework & Template:** PROS Kernel + [EZ-Template](https://github.io)
+* `src/main.cpp` - Chassis constructor, PID constant tuning (`default_constants()`), Brain screen auton selector, and `opcontrol()` loop.
+* `src/autons.cpp` - Autonomous routines using EZ-Template drive, turn, and swing motions.
+* `include/autons.hpp` - Declarations for all autonomous routines.
+* `include/subsystems.hpp` - Motor and `pros::adi::Pneumatics` definitions for the lift and claw.
+
+
+## Build & Upload Instructions
+1. Clone the repository:
+   ```bash
+   git clone [your-private-repo-url]
+   ```
+2. Open the project folder in **VS Code** with the **PROS** extension installed.
+3. Connect the V5 Brain or Controller via USB-C.
+4. Build and upload to Slot 1:
+   ```bash
+   pros mu --slot 1
+   ```
