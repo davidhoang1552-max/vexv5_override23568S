@@ -44,6 +44,5 @@ inline void lift_task() {
     }
 }
 
-inline pros::adi::Pneumatics clawPiston('A', false);
-
+inline pros::adi::Pneumatics clawPiston('H', false);
 

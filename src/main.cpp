@@ -272,7 +272,11 @@
           lift_manual_mode.store(false);
       }
       if (master.get_digital_new_press(DIGITAL_L1)) {
-        clawPiston.toggle();
+        clawPiston.extend();
+        master.rumble(".");
+      } else if (master.get_digital_new_press(DIGITAL_L2)) {
+        clawPiston.retract();
+        master.rumble(".");
       }
       pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
       lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);  // Set the lift motors to hold so that they don't fall down
