@@ -7,12 +7,14 @@ This is 23569S's codebase for the Vex V5 bot. C++, specifically EZ + PROS is uti
 
 | Port | Subsystem | Device / Type | Cartridge / Notes |
 | :--- | :--- | :--- | :--- |
-| **1** | Drivetrain | Left Front Motor | Blue (600 RPM) |
-| **2** | Drivetrain | Left Back Motor | Blue (600 RPM) |
-| **4** | Drivetrain | Right Front Motor | Blue (600 RPM), Reversed |
-| **5** | Drivetrain | Right Back Motor | Blue (600 RPM), Reversed |
-| **9** | Lift | Left Motor | N/A|
-| **10** | Lift | Right Motor| N/A, Reversed |
+| **1** | Sensing | Optical Sensor | |
+| **7** | Drivetrain | Inertial Sensor | |
+| **9** | Lift | Left Motor | Red cartridge, Reversed |
+| **10** | Lift | Right Motor | Red cartridge |
+| **14** | Drivetrain | Right Back Motor | |
+| **15** | Drivetrain | Right Front Motor | |
+| **19** | Drivetrain | Left Front Motor | Reversed |
+| **20** | Drivetrain | Left Back Motor | Reversed |
 
 
 ### 3-Wire Ports
@@ -20,7 +22,6 @@ This is 23569S's codebase for the Vex V5 bot. C++, specifically EZ + PROS is uti
 | Port | Device | Subsystem |
 | :--- | :--- | :--- |
 | **A** | Pneumatic Claw Extension | Claw |
-| **B** | Pneumatic Claw Angle | Claw |
 
 ## Driver Controls
 * **Left Stick (Y):** Forward / Backward drive (Split Arcade)
