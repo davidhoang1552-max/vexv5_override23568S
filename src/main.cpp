@@ -8,13 +8,13 @@
   // Chassis constructor
   ez::Drive chassis(
       // These are your drive motors, the first motor is used for sensing!
-      {1, 2,},     // Left Chassis Ports (negative port will reverse it!)
-      {-4, -5,},  // Right Chassis Ports (negative port will reverse it!)
+      {-19, -20,},     // Left Chassis Ports (negative port will reverse it!)
+      {15, 14,},  // Right Chassis Ports (negative port will reverse it!)
 
       7,      // IMU Port
       3.25,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
       360);   // Wheel RPM = cartridge * (motor gear / wheel gear) check sau
-
+    pros::Optical optical_sensor(1);
   // Uncomment the trackers you're using here!
   // - `8` and `9` are smart ports (making these negative will reverse the sensor)
   //  - you should get positive values on the encoders going FORWARD and RIGHT
@@ -76,8 +76,9 @@
         {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
         {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
         {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
-        {"DR4B Auton\n\nThis is a custom autonomous function that you can make yourself!", dr4bAuton},
         {"Goal Rush Red\n\nThis is a custom autonomous function that you can make yourself!", goalRushRed},
+        {"Goal Rush Blue\n\nThis is a custom autonomous function that you can make yourself!", goalRushBlue},
+
     });
 
     // Initialize chassis and auton selector
@@ -248,7 +249,6 @@
   void opcontrol() {
     // This is preference to what you like to drive on
     chassis.drive_brake_set(MOTOR_BRAKE_COAST);
-    pros::Task liftTask(lift_task);
     while (true) {
       // Gives you some extras to make EZ-Template ezier
       ez_template_extras();
@@ -257,27 +257,22 @@
       // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
       // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
-      if (master.get_digital_new_press(DIGITAL_L2)) {
-        piston.set(true);
-      } else if (master.get_digital_new_press(DIGITAL_L1)) {
-        piston.set(false);
+
+      bool lift_up = master.get_digital(DIGITAL_R1);
+      bool lift_down = master.get_digital(DIGITAL_R2);
+      if (lift_up) {
+          lift_manual_power.store(127);
+          lift_manual_mode.store(true);
+      } else if (lift_down) {
+          lift_manual_power.store(-127);
+          lift_manual_mode.store(true);
+      } else if (lift_manual_mode.load()) {
+          lift_manual_power.store(0);
+          set_lift(static_cast<int>(lift_motors.get_position()));
+          lift_manual_mode.store(false);
       }
-      if (master.get_digital(DIGITAL_R1)) {
-        lift_motors.move_velocity(127);
-      } else if (master.get_digital(DIGITAL_R2)) {
-          lift_motors.move_velocity(-127);
-      } else {
-          lift_motors.move_velocity(0);
-      }
-      if (master.get_digital(DIGITAL_A)) {
-        clawPiston.extend();
-      } else if (master.get_digital(DIGITAL_B)) {
-        clawPiston.retract();
-      }
-      if (master.get_digital(DIGITAL_X)) {
-        turnPiston.extend();
-      } else if (master.get_digital(DIGITAL_Y)) {
-        turnPiston.retract();
+      if (master.get_digital_new_press(DIGITAL_L1)) {
+        clawPiston.toggle();
       }
       pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
       lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);  // Set the lift motors to hold so that they don't fall down

@@ -18,5 +18,5 @@ void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
 //custom autonomous functions can be made here, and then added to the auton selector in main.cpp
-void dr4bAuton();
 void goalRushRed();
+void goalRushBlue();
