@@ -390,7 +390,7 @@ void goalRushRed() { // should test maybe error prone
   chassis.odom_xyt_set(-61_in, 0_in, 90_deg);
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
   pros::delay(500);
-  while(!redDetected()){
+  while(!redDetected()){ //different from vsim
     pros::delay(20);
     chassis.pid_odom_set({{-55_in, 0_in}, fwd, DRIVE_SPEED}, true);
     chassis.pid_wait();
@@ -402,11 +402,11 @@ void goalRushRed() { // should test maybe error prone
   chassis.pid_odom_set({{-58_in, -20_in}, fwd, DRIVE_SPEED}, true);
   chassis.pid_wait();
   chassis.pid_turn_set(90_deg, 127);
-  clawPiston.extend();
+  clawPiston.set(true);
   pros::delay(100);
   chassis.pid_turn_set(270_deg, 127);
   chassis.pid_wait();
-  clawPiston.retract();
+  clawPiston.set(false);
   chassis.pid_wait();
   set_lift(150);
   pros::delay(500);
@@ -427,14 +427,14 @@ void goalRushBlue() {
   chassis.drive_sensor_reset();
   chassis.odom_xyt_set(61_in, 0_in, 270_deg);
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
-    while(!blueDetected()){
+    while(!blueDetected()){ //different from vsim
     pros::delay(20);
     chassis.pid_odom_set({{55_in, 0_in}, fwd, DRIVE_SPEED}, true);
     chassis.pid_wait();
     chassis.pid_odom_set({{60_in, 0_in, 90_deg}, fwd, DRIVE_SPEED}, true);
     chassis.pid_wait();
   }
-  clawPiston.retract();
+  clawPiston.set(false);
   chassis.pid_odom_set(
     {{58_in, 0_in}, fwd, DRIVE_SPEED},
   true);
@@ -445,17 +445,17 @@ void goalRushBlue() {
   chassis.pid_wait();
   chassis.pid_turn_set(270_deg, 127);
   chassis.pid_wait();
-  clawPiston.extend();
+  clawPiston.set(true);
   chassis.pid_wait();
   chassis.pid_turn_set(90_deg, 127);
   chassis.pid_wait();
-  clawPiston.retract();
+  clawPiston.set(false);
   chassis.pid_wait();
   set_lift(150);
   pros::delay(500);
   chassis.pid_turn_set(270_deg, 127);
   chassis.pid_wait();
-  clawPiston.extend();
+  clawPiston.set(true);
   chassis.pid_wait();
   chassis.pid_turn_set(0_deg, 127);
   chassis.pid_wait();
@@ -472,7 +472,7 @@ void rushRedStraight() {
   chassis.drive_sensor_reset();
   chassis.odom_xyt_set(0_in, -61_in, 0_deg);
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
-    while(!redDetected()){
+    while(!redDetected()){ //different from vsim
     pros::delay(20);
     chassis.pid_odom_set({{0_in, -58_in}, fwd, DRIVE_SPEED}, true);
     chassis.pid_wait();
@@ -485,17 +485,17 @@ void rushRedStraight() {
   chassis.pid_wait();
   chassis.pid_turn_set(0_deg, 127);
   chassis.pid_wait();
-  clawPiston.extend();
+  clawPiston.set(true);
   chassis.pid_wait();
   chassis.pid_turn_set(180_deg, 127);
   chassis.pid_wait();
-  clawPiston.retract();
+  clawPiston.set(false);
   chassis.pid_wait();
   set_lift(150);
   pros::delay(500);
   chassis.pid_turn_set(0_deg, 127);
   chassis.pid_wait();
-  clawPiston.extend();
+  clawPiston.set(true);
   chassis.pid_wait();
   chassis.pid_turn_set(270_deg, 127);
   chassis.pid_wait();
@@ -508,7 +508,7 @@ void rushBlueStraight() {
   chassis.drive_sensor_reset();
   chassis.odom_xyt_set(0_in, 61_in, 180_deg);
   chassis.drive_brake_set(MOTOR_BRAKE_HOLD);
-    while(!blueDetected()){
+    while(!blueDetected()){ //different from vsim
     pros::delay(20);
     chassis.pid_odom_set({{0_in, 58_in}, fwd, DRIVE_SPEED}, true);
     chassis.pid_wait();
@@ -521,20 +521,20 @@ void rushBlueStraight() {
   chassis.pid_wait();
   chassis.pid_turn_set(180_deg, 127);
   chassis.pid_wait();
-  clawPiston.extend();
+  clawPiston.set(true);
   chassis.pid_wait();
   chassis.pid_turn_set(0_deg, 127);
   chassis.pid_wait();
-  clawPiston.retract();
+  clawPiston.set(false);
   chassis.pid_wait();
   set_lift(150);
   pros::delay(500);
   chassis.pid_turn_set(180_deg, 127);
   chassis.pid_wait();
-  clawPiston.extend();
+  clawPiston.set(true);
   chassis.pid_wait();
   chassis.pid_turn_set(90_deg, 127);
   chassis.pid_wait();
-  chassis.pid_odom_set({{59_in, -58_in, 90_deg}, fwd, DRIVE_SPEED}, true);
+  chassis.pid_odom_set({{59_in, 58_in, 90_deg}, fwd, DRIVE_SPEED}, true);
   chassis.pid_wait();
 }

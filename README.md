@@ -42,7 +42,7 @@ This is 23569S's codebase for the Vex V5 bot. C++, specifically EZ + PROS is uti
 ## Build & Upload Instructions
 1. Clone the repository:
    ```bash
-   git clone [your-private-repo-url]
+   git clone https://github.com/davidhoang1552-max/vexv5_override23568S
    ```
 2. Open the project folder in **VS Code** with the **PROS** extension installed.
 3. Connect the V5 Brain or Controller via USB-C.

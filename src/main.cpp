@@ -78,6 +78,8 @@
         {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
         {"Goal Rush Red\n\nThis is a custom autonomous function that you can make yourself!", goalRushRed},
         {"Goal Rush Blue\n\nThis is a custom autonomous function that you can make yourself!", goalRushBlue},
+        {"Goal Rush Red Straight", rushRedStraight},
+        {"Goal Rush Blue Straight", rushBlueStraight}
 
     });
 
@@ -258,8 +260,8 @@
       // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
 
-      bool lift_up = master.get_digital(DIGITAL_R1);
-      bool lift_down = master.get_digital(DIGITAL_R2);
+      bool lift_up = master.get_digital(DIGITAL_R2);
+      bool lift_down = master.get_digital(DIGITAL_R1);
       if (lift_up) {
           lift_manual_power.store(127);
           lift_manual_mode.store(true);
@@ -272,11 +274,7 @@
           lift_manual_mode.store(false);
       }
       if (master.get_digital_new_press(DIGITAL_L1)) {
-        clawPiston.extend();
-        master.rumble(".");
-      } else if (master.get_digital_new_press(DIGITAL_L2)) {
-        clawPiston.retract();
-        master.rumble(".");
+        clawPiston.set(!clawPiston.get());
       }
       pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
       lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);  // Set the lift motors to hold so that they don't fall down
