@@ -21,15 +21,14 @@ This is 23569S's codebase for the Vex V5 bot. C++, specifically EZ + PROS is uti
 
 | Port | Device | Subsystem |
 | :--- | :--- | :--- |
-| **A** | Pneumatic Claw Extension | Claw |
+| **H** | Pneumatic Claw Extension | Claw |
 
 ## Driver Controls
 * **Left Stick (Y):** Forward / Backward drive (Split Arcade)
 * **Right Stick (X):** Left / Right turn (Split Arcade)
 * **R1:** Lift Up
 * **R2:** Lift Down
-* **Button A:** Claw Extension
-* **Button B:** Claw Angle
+* **L1:** Claw Extension/Retraction
 
 ## Project Structure & Dependencies
 * **Framework & Template:** PROS Kernel + [EZ-Template](https://github.io)
