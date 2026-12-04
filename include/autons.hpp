@@ -20,5 +20,8 @@ void measure_offsets();
 //custom autonomous functions can be made here, and then added to the auton selector in main.cpp
 void goalRushRed();
 void goalRushBlue();
+void goalRushBlueV2();
+void goalRushRedV2();
 void rushRedStraight();
 void rushBlueStraight();
+void rushRedStraightV2();

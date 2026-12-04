@@ -51,7 +51,7 @@
     // Configure your chassis controls
     chassis.opcontrol_curve_buttons_toggle(true);   // Enables modifying the controller curve with buttons on the joysticks
     chassis.opcontrol_drive_activebrake_set(0.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
-    chassis.opcontrol_curve_default_set(0.0, 0.0);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
+    chassis.opcontrol_curve_default_set(1.0, 1.0);  // Adds a mild joystick curve for smoother low-speed control.
 
     // Set the drive to your own constants from autons.cpp!
     default_constants();
@@ -77,8 +77,11 @@
         {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
         {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
         {"Goal Rush Red\n\nThis is a custom autonomous function that you can make yourself!", goalRushRed},
+        {"Goal Rush Red V2", goalRushRedV2},
         {"Goal Rush Blue\n\nThis is a custom autonomous function that you can make yourself!", goalRushBlue},
+        {"Goal Rush Blue V2", goalRushBlueV2},
         {"Goal Rush Red Straight", rushRedStraight},
+        {"Goal Rush Red Straight V2", rushRedStraightV2},
         {"Goal Rush Blue Straight", rushBlueStraight}
 
     });
@@ -251,6 +254,8 @@
   void opcontrol() {
     // This is preference to what you like to drive on
     chassis.drive_brake_set(MOTOR_BRAKE_COAST);
+    uint32_t last_hue_print = 0;
+    bool blue_was_detected = false;
     while (true) {
       // Gives you some extras to make EZ-Template ezier
       ez_template_extras();
@@ -259,14 +264,22 @@
       // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
       // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
+      if (pros::millis() - last_hue_print >= 100) {
+        double hue = optical_sensor.get_hue();
+        bool blue_detected = hue >= 190.0 && hue <= 240.0;
+        master.print(0, 0, "Hue: %.1f", hue);
+        if (blue_detected && !blue_was_detected) master.rumble(".");
+        blue_was_detected = blue_detected;
+        last_hue_print = pros::millis();
+      }
 
       bool lift_up = master.get_digital(DIGITAL_R2);
       bool lift_down = master.get_digital(DIGITAL_R1);
       if (lift_up) {
-          lift_manual_power.store(127);
+          lift_manual_power.store(80);
           lift_manual_mode.store(true);
       } else if (lift_down) {
-          lift_manual_power.store(-127);
+          lift_manual_power.store(-80);
           lift_manual_mode.store(true);
       } else if (lift_manual_mode.load()) {
           lift_manual_power.store(0);
