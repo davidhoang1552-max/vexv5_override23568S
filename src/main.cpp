@@ -103,6 +103,26 @@
     // . . .
   }
 
+  void display_auton_selection(int &last_displayed_auton) {
+    const int selected_auton = ez::as::auton_selector.auton_page_current;
+    const int auton_count = ez::as::auton_selector.auton_count;
+    if (selected_auton >= 0 && selected_auton < auton_count &&
+        selected_auton != last_displayed_auton) {
+      std::string title = ez::as::auton_selector.Autons[selected_auton].Name;
+      const std::string::size_type newline = title.find('\n');
+      if (newline != std::string::npos) title.resize(newline);
+
+      master.clear_line(0);
+      master.clear_line(1);
+      master.clear_line(2);
+      master.set_text(0, 0, "Auton " + std::to_string(selected_auton + 1) + "/" +
+                                std::to_string(auton_count));
+      master.set_text(1, 0, title);
+      master.set_text(2, 0, "L/R choose");
+      last_displayed_auton = selected_auton;
+    }
+  }
+
   /**
   * Runs after initialize(), and before autonomous when connected to the Field
   * Management System or the VEX Competition Switch. This is intended for
@@ -113,7 +133,18 @@
   * starts.
   */
   void competition_initialize() {
-    // . . .
+    int last_displayed_auton = -1;
+    while (pros::competition::is_connected() &&
+           pros::competition::is_disabled()) {
+      if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+        ez::as::page_up();
+      }
+      if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
+        ez::as::page_down();
+      }
+      display_auton_selection(last_displayed_auton);
+      pros::delay(ez::util::DELAY_TIME);
+    }
   }
 
   /**
@@ -273,23 +304,7 @@
         ez::as::page_down();
       }
 
-      const int selected_auton = ez::as::auton_selector.auton_page_current;
-      const int auton_count = ez::as::auton_selector.auton_count;
-      if (selected_auton >= 0 && selected_auton < auton_count &&
-          selected_auton != last_displayed_auton) {
-        std::string title = ez::as::auton_selector.Autons[selected_auton].Name;
-        const std::string::size_type newline = title.find('\n');
-        if (newline != std::string::npos) title.resize(newline);
-
-        master.clear_line(0);
-        master.clear_line(1);
-        master.clear_line(2);
-        master.set_text(0, 0, "Auton " + std::to_string(selected_auton + 1) + "/" +
-                                  std::to_string(auton_count));
-        master.set_text(1, 0, title);
-        master.set_text(2, 0, "L/R select B+Dn");
-        last_displayed_auton = selected_auton;
-      }
+      display_auton_selection(last_displayed_auton);
 
       // Press B + Down (or change to DIGITAL_X) to run the currently selected auton
       if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B) &&
