@@ -25,3 +25,4 @@ void goalRushRedV2();
 void rushRedStraight();
 void rushBlueStraight();
 void rushRedStraightV2();
+void rushBlueStraightV2();

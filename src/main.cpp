@@ -1,4 +1,5 @@
   #include "main.h"
+  #include <string>
 
   /////
   // For installation, upgrading, documentations, and tutorials, check out our website!
@@ -82,7 +83,8 @@
         {"Goal Rush Blue V2", goalRushBlueV2},
         {"Goal Rush Red Straight", rushRedStraight},
         {"Goal Rush Red Straight V2", rushRedStraightV2},
-        {"Goal Rush Blue Straight", rushBlueStraight}
+        {"Goal Rush Blue Straight", rushBlueStraight},
+        {"Goal Rush Blue Straight V2", rushBlueStraightV2}
 
     });
 
@@ -254,8 +256,7 @@
   void opcontrol() {
     // This is preference to what you like to drive on
     chassis.drive_brake_set(MOTOR_BRAKE_COAST);
-    uint32_t last_hue_print = 0;
-    bool blue_was_detected = false;
+    int last_displayed_auton = -1;
     while (true) {
       // Gives you some extras to make EZ-Template ezier
       ez_template_extras();
@@ -263,15 +264,40 @@
       // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
       // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
       // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
-
-      if (pros::millis() - last_hue_print >= 100) {
-        double hue = optical_sensor.get_hue();
-        bool blue_detected = hue >= 190.0 && hue <= 240.0;
-        master.print(0, 0, "Hue: %.1f", hue);
-        if (blue_detected && !blue_was_detected) master.rumble(".");
-        blue_was_detected = blue_detected;
-        last_hue_print = pros::millis();
+      if (!pros::competition::is_connected()) {
+      // Cycle to the next or previous auton in EZ-Template
+      if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+        ez::as::page_up();
       }
+      if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
+        ez::as::page_down();
+      }
+
+      const int selected_auton = ez::as::auton_selector.auton_page_current;
+      const int auton_count = ez::as::auton_selector.auton_count;
+      if (selected_auton >= 0 && selected_auton < auton_count &&
+          selected_auton != last_displayed_auton) {
+        std::string title = ez::as::auton_selector.Autons[selected_auton].Name;
+        const std::string::size_type newline = title.find('\n');
+        if (newline != std::string::npos) title.resize(newline);
+
+        master.clear_line(0);
+        master.clear_line(1);
+        master.clear_line(2);
+        master.set_text(0, 0, "Auton " + std::to_string(selected_auton + 1) + "/" +
+                                  std::to_string(auton_count));
+        master.set_text(1, 0, title);
+        master.set_text(2, 0, "L/R select B+Dn");
+        last_displayed_auton = selected_auton;
+      }
+
+      // Press B + Down (or change to DIGITAL_X) to run the currently selected auton
+      if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B) &&
+          master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+        autonomous();
+        chassis.drive_brake_set(MOTOR_BRAKE_COAST);
+      }
+    }
 
       bool lift_up = master.get_digital(DIGITAL_R2);
       bool lift_down = master.get_digital(DIGITAL_R1);
